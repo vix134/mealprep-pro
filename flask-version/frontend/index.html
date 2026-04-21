@@ -22,6 +22,7 @@
     --accent: #d4ff3a;
     --accent-dim: #9bbd28;
     --danger: #ff5a4d;
+    --warn: #f8b84e;
   }
 
   html, body {
@@ -99,10 +100,8 @@
     50% { opacity: 0.5; transform: scale(0.85); }
   }
 
-  /* ---- Hero ---- */
-  .hero {
-    margin-bottom: 56px;
-  }
+  /* ---- FORM VIEW ---- */
+  .hero { margin-bottom: 56px; }
   .hero h1 {
     font-family: 'Bebas Neue', sans-serif;
     font-size: clamp(56px, 9vw, 128px);
@@ -123,7 +122,6 @@
     line-height: 1.7;
   }
 
-  /* ---- Form Layout ---- */
   form { display: grid; gap: 32px; }
 
   .section {
@@ -192,7 +190,6 @@
     padding-right: 36px;
   }
 
-  /* ---- Day picker ---- */
   .days { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .day-chip {
     font-family: 'JetBrains Mono', monospace;
@@ -215,29 +212,20 @@
     font-weight: 700;
   }
 
-  /* ---- Submit ---- */
   .submit-row {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 24px;
-    padding-top: 16px;
-    flex-wrap: wrap;
+    gap: 24px; padding-top: 16px; flex-wrap: wrap;
   }
   .submit-row .hint {
-    font-size: 11px;
-    color: var(--ink-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
+    font-size: 11px; color: var(--ink-dim);
+    text-transform: uppercase; letter-spacing: 0.15em;
   }
   button.generate {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 0.1em;
-    background: var(--accent);
-    color: #0a0a0a;
-    border: none;
-    padding: 18px 40px;
-    cursor: pointer;
-    position: relative;
+    font-size: 22px; letter-spacing: 0.1em;
+    background: var(--accent); color: #0a0a0a;
+    border: none; padding: 18px 40px;
+    cursor: pointer; position: relative;
     transition: transform 0.1s, box-shadow 0.2s;
   }
   button.generate:hover {
@@ -245,54 +233,11 @@
   }
   button.generate:active { transform: translateY(1px); }
   button.generate:disabled {
-    background: var(--line-2);
-    color: var(--ink-dim);
-    cursor: not-allowed;
-    box-shadow: none;
+    background: var(--line-2); color: var(--ink-dim); cursor: not-allowed; box-shadow: none;
   }
   button.generate .arrow { margin-left: 12px; display: inline-block; transition: transform 0.2s; }
   button.generate:hover:not(:disabled) .arrow { transform: translateX(4px); }
 
-  /* ---- Output ---- */
-  .output {
-    margin-top: 48px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    padding: 32px;
-    display: none;
-  }
-  .output.on { display: block; animation: fadeUp 0.5s ease; }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .output-header {
-    display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 16px;
-    margin-bottom: 24px;
-  }
-  .output-header h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 32px;
-    letter-spacing: 0.04em;
-  }
-  .output-header .meta {
-    font-size: 11px;
-    color: var(--ink-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-  }
-  .plan-text {
-    white-space: pre-wrap;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    line-height: 1.85;
-    color: var(--ink);
-  }
-  .plan-text .day-marker { color: var(--accent); font-weight: 700; }
-
-  /* ---- Error ---- */
   .error {
     margin-top: 24px;
     border: 1px solid var(--danger);
@@ -304,17 +249,12 @@
   }
   .error.on { display: block; }
 
-  /* ---- Loading ---- */
   .loading {
-    display: none;
-    align-items: center; gap: 16px;
-    margin-top: 32px;
-    padding: 24px;
+    display: none; align-items: center; gap: 16px;
+    margin-top: 32px; padding: 24px;
     border: 1px dashed var(--line-2);
-    color: var(--ink-dim);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
+    color: var(--ink-dim); font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.2em;
   }
   .loading.on { display: flex; }
   .spinner {
@@ -326,24 +266,430 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* ---- Footer ---- */
   footer {
-    margin-top: 64px;
-    padding-top: 24px;
+    margin-top: 64px; padding-top: 24px;
     border-top: 1px solid var(--line);
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    font-size: 10px; color: var(--ink-dimmer);
+    text-transform: uppercase; letter-spacing: 0.2em;
+  }
+
+  /* ===========================================================
+     DASHBOARD VIEW
+     =========================================================== */
+  .dash-toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+    margin-bottom: 40px; flex-wrap: wrap; gap: 16px;
+  }
+  .dash-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .dash-title em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic; font-weight: 400;
+    color: var(--accent);
+  }
+  .dash-sub {
+    font-size: 11px; color: var(--ink-dim);
+    text-transform: uppercase; letter-spacing: 0.2em;
+    margin-top: 6px;
+  }
+  .back-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--line-2);
+    color: var(--ink-dim);
+    padding: 10px 18px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .back-btn:hover { color: var(--ink); border-color: var(--ink-dim); }
+
+  .panel {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 32px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .panel::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 16px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--line-2);
+    line-height: 1;
+  }
+  .panel-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .panel-title .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .panel-sub {
+    font-size: 11px; color: var(--ink-dim);
+    text-transform: uppercase; letter-spacing: 0.2em;
+    margin-bottom: 28px;
+  }
+
+  /* ---- Macros panel ---- */
+  .macros-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .macro-cell {
+    background: var(--panel);
+    padding: 24px 20px;
+    text-align: left;
+  }
+  .macro-lbl {
+    font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.2em; color: var(--ink-dim);
+    margin-bottom: 12px;
+  }
+  .macro-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .macro-val .unit {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-dim);
+    margin-left: 6px;
+    letter-spacing: 0.1em;
+  }
+  .macro-target {
+    font-size: 10px; color: var(--ink-dimmer);
+    margin-top: 8px;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .macro-target.over { color: var(--warn); }
+  .macro-target.under { color: var(--danger); }
+
+  .macro-bars {
+    display: grid; grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .bar-row { display: flex; align-items: center; gap: 14px; }
+  .bar-row .bar-lbl {
+    font-size: 10px; width: 80px; flex-shrink: 0;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--ink-dim);
+  }
+  .bar-track {
+    flex: 1; height: 22px;
+    background: var(--panel-2);
+    position: relative; overflow: hidden;
+    border: 1px solid var(--line-2);
+  }
+  .bar-fill {
+    position: absolute; top: 0; left: 0; bottom: 0;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+  .bar-fill.training { background: var(--accent); }
+  .bar-fill.rest { background: var(--accent-dim); }
+  .bar-day {
+    position: absolute; top: 50%; left: 8px;
+    transform: translateY(-50%);
     font-size: 10px;
-    color: var(--ink-dimmer);
+    color: #0a0a0a;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    mix-blend-mode: difference;
+    filter: invert(1);
+    z-index: 2;
+  }
+  .bar-val {
+    position: absolute; top: 50%; right: 8px;
+    transform: translateY(-50%);
+    font-size: 10px; color: var(--ink-dim);
+  }
+
+  .macros-controls {
+    margin-top: 24px; padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;
+  }
+  .macros-controls .field { min-width: 120px; }
+  .btn-sec {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--line-2);
+    color: var(--ink);
+    padding: 10px 16px; cursor: pointer;
+    height: 42px;
+    transition: all 0.15s;
+  }
+  .btn-sec:hover {
+    background: var(--accent);
+    color: #0a0a0a;
+    border-color: var(--accent);
+  }
+
+  /* ---- Meals panel ---- */
+  .meal-day {
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    margin-bottom: 10px;
+    padding: 18px 22px;
+    transition: border-color 0.15s;
+  }
+  .meal-day.training-day { border-left: 3px solid var(--accent); }
+  .meal-day:hover { border-color: var(--line-2); }
+
+  .meal-day-head {
+    display: flex; justify-content: space-between;
+    align-items: baseline; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .meal-day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+  }
+  .meal-day-name .rest-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-dim);
+    margin-left: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .meal-day-name .train-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    margin-left: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .meal-day-totals {
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 0.05em;
+  }
+  .meal-day-totals strong { color: var(--ink); }
+
+  .meal-slot {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 14px; align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .meal-slot:first-of-type { border-top: 1px solid var(--line-2); margin-top: 4px; }
+  .meal-slot-label {
+    font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.2em;
+    color: var(--ink-dim);
+  }
+  .meal-name {
+    font-size: 13px;
+    color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .meal-macros {
+    font-size: 10px;
+    color: var(--ink-dimmer);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .meal-actions { display: flex; gap: 6px; }
+  .mini-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--line-2);
+    color: var(--ink-dim);
+    padding: 5px 10px; cursor: pointer;
+    transition: all 0.1s;
+  }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .mini-btn.active { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+
+  .meal-swap-row {
+    display: none;
+    padding: 12px 0 4px;
+    border-top: 1px dashed var(--line-2);
+    margin-top: 8px;
+  }
+  .meal-swap-row.on { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; }
+
+  /* ---- Recipes panel ---- */
+  .recipe-card {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    padding: 18px 22px;
+    margin-bottom: 10px;
+  }
+  .recipe-head {
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
+    gap: 12px;
+  }
+  .recipe-title { font-size: 13px; color: var(--ink); }
+  .recipe-meta { font-size: 10px; color: var(--ink-dim); letter-spacing: 0.1em; }
+  .recipe-body {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--ink-dim);
+    white-space: pre-wrap;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .recipe-body.on { display: block; }
+  .recipe-body strong { color: var(--ink); }
+  .recipe-body .head { color: var(--accent); font-weight: 700; letter-spacing: 0.1em; }
+
+  /* ---- Workout panel ---- */
+  .wo-day {
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    margin-bottom: 12px;
+    padding: 20px 22px;
+  }
+  .wo-day-head {
+    display: flex; justify-content: space-between;
+    align-items: baseline; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .wo-day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+  }
+  .wo-focus {
+    display: inline-block;
+    font-size: 10px;
+    background: rgba(212,255,58,0.1);
+    border: 1px solid rgba(212,255,58,0.3);
+    color: var(--accent);
+    padding: 3px 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-left: 10px;
+  }
+  .wo-style-pill {
+    font-size: 10px; color: var(--ink-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .exercise-row {
+    display: grid;
+    grid-template-columns: 1fr 60px 80px 90px auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .exercise-row:first-of-type { border-top: 1px solid var(--line-2); }
+  .ex-name { font-size: 12.5px; color: var(--ink); }
+  .ex-target { font-size: 10px; color: var(--ink-dimmer); display: block; margin-top: 2px; letter-spacing: 0.05em; }
+  .ex-input {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--ink);
+    font-size: 12px;
+    padding: 6px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    text-align: center;
+  }
+  .ex-input:hover { border-color: var(--line-2); }
+  .ex-input:focus { border-color: var(--accent); background: #181a10; }
+  .ex-input.wide { text-align: left; }
+
+  .ex-rest-day {
+    text-align: center;
+    padding: 20px;
+    color: var(--ink-dim);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--panel);
+    border: 1px dashed var(--line-2);
+  }
+
+  .wo-controls {
+    margin-top: 20px; padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .wo-controls .field { flex: 1; min-width: 200px; }
+
+  /* ---- Dash grid layout ---- */
+  .dash-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 780px) {
+    .macros-grid { grid-template-columns: repeat(2, 1fr); }
+    .macro-val { font-size: 40px; }
+    .meal-slot { grid-template-columns: 70px 1fr; grid-template-rows: auto auto; }
+    .meal-slot .meal-macros { grid-column: 2; font-size: 10px; }
+    .meal-slot .meal-actions { grid-column: 2; }
+    .exercise-row { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .exercise-row .ex-input { width: 100%; }
   }
 
   @media (max-width: 600px) {
     .wrap { padding: 24px 16px 64px; }
-    .section { padding: 20px; }
-    .section::before { font-size: 32px; }
+    .section, .panel { padding: 20px; }
+    .section::before, .panel::before { font-size: 32px; }
     header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .dash-title { font-size: 40px; }
   }
+
+  /* Hide utility */
+  .hidden { display: none !important; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent); color: #0a0a0a;
+    padding: 12px 24px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
 </style>
 </head>
 <body>
@@ -353,189 +699,250 @@
   <header>
     <div>
       <div class="brand">MEALPREP<span class="dot">.</span>PRO</div>
-      <div class="tag">AI Nutrition Architect · v1.0</div>
+      <div class="tag">AI Nutrition Architect · v2.0</div>
     </div>
-    <div class="status"><span class="pulse"></span> Gemini Online</div>
+    <div class="status"><span class="pulse"></span> <span id="status-text">Online</span></div>
   </header>
 
-  <section class="hero">
-    <h1>Built for <em>how you train.</em></h1>
-    <p>Answer the questions below. A nutrition plan calibrated to your body, your sport, and your kitchen arrives in under 10 seconds — no guesswork, no generic meal lists.</p>
-  </section>
+  <!-- =============== FORM VIEW =============== -->
+  <div id="form-view">
+    <section class="hero">
+      <h1>Built for <em>how you train.</em></h1>
+      <p>Answer the questions below. A nutrition plan AND a workout program calibrated to your body, your sport, and your kitchen arrives in a single click — no guesswork, no generic lists.</p>
+    </section>
 
-  <form id="profile-form">
-
-    <!-- Section 1: Body -->
-    <div class="section" data-num="01">
-      <div class="section-title">The Body</div>
-      <div class="section-sub">Stats · Current & Target</div>
-      <div class="grid">
-        <div class="field">
-          <label>Age <span class="req">*</span></label>
-          <input type="number" name="age" min="15" max="120" placeholder="28" required />
-        </div>
-        <div class="field">
-          <label>Gender <span class="req">*</span></label>
-          <select name="gender" required>
-            <option value="">Select…</option>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Non-binary</option>
-            <option>Prefer not to say</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Height</label>
-          <input type="text" name="height" placeholder="5'10&quot; or 178cm" required />
-        </div>
-        <div class="field">
-          <label>Current Weight</label>
-          <input type="text" name="weight" placeholder="180 lbs or 82kg" required />
-        </div>
-        <div class="field">
-          <label>Target Weight</label>
-          <input type="text" name="targetWeight" placeholder="170 lbs or 77kg" required />
-        </div>
-        <div class="field">
-          <label>Target Body Fat %</label>
-          <input type="text" name="targetFat" placeholder="12" required />
-        </div>
-      </div>
-    </div>
-
-    <!-- Section 2: Goals -->
-    <div class="section" data-num="02">
-      <div class="section-title">The Goal</div>
-      <div class="section-sub">Pace & Daily Output</div>
-      <div class="grid grid-2">
-        <div class="field">
-          <label>Goal Speed <span class="req">*</span></label>
-          <select name="speed" required>
-            <option value="">Select…</option>
-            <option>Slow & Sustainable</option>
-            <option>Moderate</option>
-            <option>Aggressive</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Activity Level <span class="req">*</span></label>
-          <select name="activityLevel" required>
-            <option value="">Select…</option>
-            <option>Sedentary (desk job)</option>
-            <option>Lightly Active</option>
-            <option>Moderately Active</option>
-            <option>Very Active</option>
-            <option>Athlete</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section 3: Training -->
-    <div class="section" data-num="03">
-      <div class="section-title">The Training</div>
-      <div class="section-sub">Resistance Schedule & Sport</div>
-      <div class="grid grid-2">
-        <div class="field">
-          <label>Gym Access <span class="req">*</span></label>
-          <select name="gymAccess" required>
-            <option value="">Select…</option>
-            <option>Full Commercial Gym</option>
-            <option>Home Gym</option>
-            <option>Minimal Equipment</option>
-            <option>Bodyweight Only</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Gym Name (optional)</label>
-          <input type="text" name="gymName" placeholder="e.g. LA Fitness" />
-        </div>
-        <div class="field">
-          <label>Training Frequency (days/week) <span class="req">*</span></label>
-          <input type="number" name="trainingFrequency" min="0" max="7" placeholder="4" required />
-        </div>
-        <div class="field">
-          <label>Other Sports / Activities</label>
-          <input type="text" name="sports" placeholder="soccer, climbing, running…" />
+    <form id="profile-form">
+      <!-- Section 1: Body -->
+      <div class="section" data-num="01">
+        <div class="section-title">The Body</div>
+        <div class="section-sub">Stats · Current & Target</div>
+        <div class="grid">
+          <div class="field">
+            <label>Age <span class="req">*</span></label>
+            <input type="number" name="age" min="15" max="120" placeholder="28" required />
+          </div>
+          <div class="field">
+            <label>Gender <span class="req">*</span></label>
+            <select name="gender" required>
+              <option value="">Select…</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Height</label>
+            <input type="text" name="height" placeholder="5'10&quot; or 178cm" required />
+          </div>
+          <div class="field">
+            <label>Current Weight</label>
+            <input type="text" name="weight" placeholder="180 lbs or 82kg" required />
+          </div>
+          <div class="field">
+            <label>Target Weight</label>
+            <input type="text" name="targetWeight" placeholder="170 lbs or 77kg" required />
+          </div>
+          <div class="field">
+            <label>Target Body Fat %</label>
+            <input type="text" name="targetFat" placeholder="12" required />
+          </div>
         </div>
       </div>
 
-      <div class="field" style="margin-top: 20px;">
-        <label>Training Days <span class="req">*</span></label>
-        <div class="days" id="days-picker">
-          <div class="day-chip" data-day="Monday">Mon</div>
-          <div class="day-chip" data-day="Tuesday">Tue</div>
-          <div class="day-chip" data-day="Wednesday">Wed</div>
-          <div class="day-chip" data-day="Thursday">Thu</div>
-          <div class="day-chip" data-day="Friday">Fri</div>
-          <div class="day-chip" data-day="Saturday">Sat</div>
-          <div class="day-chip" data-day="Sunday">Sun</div>
+      <!-- Section 2: Goal -->
+      <div class="section" data-num="02">
+        <div class="section-title">The Goal</div>
+        <div class="section-sub">Pace & Daily Output</div>
+        <div class="grid grid-2">
+          <div class="field">
+            <label>Goal Speed <span class="req">*</span></label>
+            <select name="speed" required>
+              <option value="">Select…</option>
+              <option>Slow & Sustainable</option>
+              <option>Moderate</option>
+              <option>Aggressive</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Activity Level <span class="req">*</span></label>
+            <select name="activityLevel" required>
+              <option value="">Select…</option>
+              <option>Sedentary (desk job)</option>
+              <option>Lightly Active</option>
+              <option>Moderately Active</option>
+              <option>Very Active</option>
+              <option>Athlete</option>
+            </select>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Section 4: Kitchen -->
-    <div class="section" data-num="04">
-      <div class="section-title">The Kitchen</div>
-      <div class="section-sub">Preferences & Constraints</div>
-      <div class="grid grid-2">
-        <div class="field">
-          <label>Daily Cooking Time <span class="req">*</span></label>
-          <select name="cookTime" required>
-            <option value="">Select…</option>
-            <option>Under 15 min</option>
-            <option>15-30 min</option>
-            <option>30-60 min</option>
-            <option>60+ min</option>
-          </select>
+      <!-- Section 3: Training -->
+      <div class="section" data-num="03">
+        <div class="section-title">The Training</div>
+        <div class="section-sub">Resistance Schedule & Method</div>
+        <div class="grid grid-2">
+          <div class="field">
+            <label>Gym Access <span class="req">*</span></label>
+            <select name="gymAccess" required>
+              <option value="">Select…</option>
+              <option>Full Commercial Gym</option>
+              <option>Home Gym</option>
+              <option>Minimal Equipment</option>
+              <option>Bodyweight Only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Gym Name (optional)</label>
+            <input type="text" name="gymName" placeholder="e.g. LA Fitness" />
+          </div>
+          <div class="field">
+            <label>Training Frequency (days/week) <span class="req">*</span></label>
+            <input type="number" name="trainingFrequency" min="0" max="7" placeholder="4" required />
+          </div>
+          <div class="field">
+            <label>Training Style <span class="req">*</span></label>
+            <select name="trainingStyle" required>
+              <option value="RPE" selected>RPE-based (default)</option>
+              <option value="RIR">RIR-based (Reps In Reserve)</option>
+              <option value="Competition Peaking">Competition Peaking</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Other Sports / Activities</label>
+            <input type="text" name="sports" placeholder="soccer, climbing, running…" />
+          </div>
         </div>
-        <div class="field">
-          <label>Allergies</label>
-          <input type="text" name="allergies" placeholder="peanuts, shellfish…" />
+
+        <div class="field" style="margin-top: 20px;">
+          <label>Training Days <span class="req">*</span></label>
+          <div class="days" id="days-picker">
+            <div class="day-chip" data-day="Monday">Mon</div>
+            <div class="day-chip" data-day="Tuesday">Tue</div>
+            <div class="day-chip" data-day="Wednesday">Wed</div>
+            <div class="day-chip" data-day="Thursday">Thu</div>
+            <div class="day-chip" data-day="Friday">Fri</div>
+            <div class="day-chip" data-day="Saturday">Sat</div>
+            <div class="day-chip" data-day="Sunday">Sun</div>
+          </div>
         </div>
       </div>
-      <div class="field" style="margin-top: 16px;">
-        <label>Foods You Dislike or Avoid</label>
-        <textarea name="disliked" placeholder="mushrooms, cilantro, tofu…"></textarea>
+
+      <!-- Section 4: Kitchen -->
+      <div class="section" data-num="04">
+        <div class="section-title">The Kitchen</div>
+        <div class="section-sub">Preferences & Constraints</div>
+        <div class="grid grid-2">
+          <div class="field">
+            <label>Daily Cooking Time <span class="req">*</span></label>
+            <select name="cookTime" required>
+              <option value="">Select…</option>
+              <option>Under 15 min</option>
+              <option>15-30 min</option>
+              <option>30-60 min</option>
+              <option>60+ min</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Allergies</label>
+            <input type="text" name="allergies" placeholder="peanuts, shellfish…" />
+          </div>
+        </div>
+        <div class="field" style="margin-top: 16px;">
+          <label>Foods You Dislike or Avoid</label>
+          <textarea name="disliked" placeholder="mushrooms, cilantro, tofu…"></textarea>
+        </div>
       </div>
-    </div>
 
-    <!-- Submit -->
-    <div class="submit-row">
-      <div class="hint">→ Generates a 7-day plan using the onboard nutrition database</div>
-      <button type="submit" class="generate" id="submit-btn">
-        Generate Plan <span class="arrow">→</span>
-      </button>
-    </div>
+      <div class="submit-row">
+        <div class="hint">→ Builds meal plan + workout routine instantly</div>
+        <button type="submit" class="generate" id="submit-btn">
+          Generate Dashboard <span class="arrow">→</span>
+        </button>
+      </div>
 
-    <div class="loading" id="loading">
-      <div class="spinner"></div>
-      <div>Gemini is architecting your plan · usually 5-10s</div>
-    </div>
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <div>Calibrating your program…</div>
+      </div>
 
-    <div class="error" id="error"></div>
-  </form>
+      <div class="error" id="error"></div>
+    </form>
 
-  <!-- Output -->
-  <div class="output" id="output">
-    <div class="output-header">
-      <h2>Your Plan</h2>
-      <div class="meta" id="output-meta">Generated by Gemini 1.5 Flash</div>
-    </div>
-    <div class="plan-text" id="plan-text"></div>
+    <footer>
+      <div>MealPrep.Pro · Local Dev Build</div>
+      <div>Backend: localhost:8000 · Frontend: localhost:5500</div>
+    </footer>
   </div>
 
-  <footer>
-    <div>MealPrep.Pro · Local Dev Build</div>
-    <div>Backend: localhost:8000 · Frontend: localhost:5500</div>
-  </footer>
+  <!-- =============== DASHBOARD VIEW =============== -->
+  <div id="dash-view" class="hidden">
+    <div class="dash-toolbar">
+      <div>
+        <div class="dash-title">Your <em>program.</em></div>
+        <div class="dash-sub" id="dash-sub">—</div>
+      </div>
+      <button class="back-btn" id="back-btn">← Back to form</button>
+    </div>
+
+    <div class="dash-grid">
+      <!-- Macros panel -->
+      <div class="panel" data-num="01">
+        <div class="panel-title"><span class="dot"></span> Macros</div>
+        <div class="panel-sub">Daily targets · Weekly average</div>
+        <div id="macros-content"></div>
+      </div>
+
+      <!-- Meals panel -->
+      <div class="panel" data-num="02">
+        <div class="panel-title"><span class="dot"></span> Meals</div>
+        <div class="panel-sub">7-day schedule · Click any meal to swap</div>
+        <div id="meals-content"></div>
+      </div>
+
+      <!-- Recipes panel -->
+      <div class="panel" data-num="03">
+        <div class="panel-title"><span class="dot"></span> Recipes &amp; Instructions</div>
+        <div class="panel-sub">Click a meal to generate its recipe · Powered by Pollinations AI</div>
+        <div id="recipes-content"></div>
+      </div>
+
+      <!-- Workouts panel -->
+      <div class="panel" data-num="04">
+        <div class="panel-title"><span class="dot"></span> Workout Routine</div>
+        <div class="panel-sub" id="workouts-sub">Editable sets, reps, and intensity</div>
+        <div id="workouts-content"></div>
+      </div>
+    </div>
+
+    <footer>
+      <div>MealPrep.Pro · Dashboard v2</div>
+      <div>Edit anything · Recipes generate on demand</div>
+    </footer>
+  </div>
 
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script>
   const API_BASE = 'http://127.0.0.1:8000';
 
-  // --- Day picker ---
+  // Application state
+  const state = {
+    profile: null,
+    targets: null,
+    weeklyAverage: null,
+    mealPlan: null,
+    workouts: null,
+    equipment: null,
+    mealLibrary: [],          // full meal DB for swap dropdowns
+    exerciseLibrary: [],      // exercises available for swap dropdown
+    recipeCache: {},          // mealName -> recipe text
+  };
+
+  // ------- Form logic (unchanged from before) -------
   const daysPicker = document.getElementById('days-picker');
   const selectedDays = new Set();
   daysPicker.addEventListener('click', (e) => {
@@ -546,18 +953,14 @@
     else { selectedDays.add(day); chip.classList.add('on'); }
   });
 
-  // --- Form submit ---
   const form = document.getElementById('profile-form');
   const submitBtn = document.getElementById('submit-btn');
   const loadingEl = document.getElementById('loading');
   const errorEl = document.getElementById('error');
-  const outputEl = document.getElementById('output');
-  const planTextEl = document.getElementById('plan-text');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errorEl.classList.remove('on');
-    outputEl.classList.remove('on');
 
     const fd = new FormData(form);
     const profile = {
@@ -572,6 +975,7 @@
       gymAccess: fd.get('gymAccess'),
       gymName: fd.get('gymName') || null,
       trainingFrequency: parseInt(fd.get('trainingFrequency'), 10),
+      trainingStyle: fd.get('trainingStyle') || 'RPE',
       trainingDays: Array.from(selectedDays),
       sports: fd.get('sports') || null,
       allergies: fd.get('allergies') || null,
@@ -589,29 +993,46 @@
     loadingEl.classList.add('on');
 
     try {
-      const res = await fetch(`${API_BASE}/generate-plan`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(profile),
-      });
+      // Fetch plan + meal library + exercise library in parallel
+      const [planRes, mealsRes] = await Promise.all([
+        fetch(`${API_BASE}/generate-plan`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(profile),
+        }),
+        fetch(`${API_BASE}/meals`),
+      ]);
 
-      if (!res.ok) {
-        let msg = `Server error (${res.status})`;
-        try {
-          const err = await res.json();
-          msg = err.detail || JSON.stringify(err);
-        } catch {}
+      if (!planRes.ok) {
+        let msg = `Server error (${planRes.status})`;
+        try { msg = (await planRes.json()).detail || msg; } catch {}
         throw new Error(msg);
       }
 
-      const data = await res.json();
+      const planData = await planRes.json();
+      const mealsData = await mealsRes.json();
 
-      // Light highlight for "DAY N" markers
-      const highlighted = (data.meal_plan || '')
-        .replace(/(DAY\s+\d+[^\n]*)/g, '<span class="day-marker">$1</span>');
-      planTextEl.innerHTML = highlighted;
-      outputEl.classList.add('on');
-      outputEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Fetch exercise library for the user's equipment
+      const exRes = await fetch(`${API_BASE}/exercise-library?equipment=${encodeURIComponent(planData.equipment)}`);
+      const exData = await exRes.json();
+
+      Object.assign(state, {
+        profile: planData.profile,
+        targets: planData.targets,
+        weeklyAverage: planData.weeklyAverage,
+        mealPlan: planData.mealPlan,
+        workouts: planData.workouts,
+        equipment: planData.equipment,
+        mealLibrary: mealsData.meals,
+        exerciseLibrary: exData.exercises,
+        recipeCache: {},
+      });
+
+      renderDashboard();
+      document.getElementById('form-view').classList.add('hidden');
+      document.getElementById('dash-view').classList.remove('hidden');
+      window.scrollTo(0, 0);
+
     } catch (err) {
       errorEl.textContent = '⚠ ' + err.message;
       errorEl.classList.add('on');
@@ -619,6 +1040,440 @@
       submitBtn.disabled = false;
       loadingEl.classList.remove('on');
     }
+  });
+
+  // Back to form
+  document.getElementById('back-btn').addEventListener('click', () => {
+    document.getElementById('dash-view').classList.add('hidden');
+    document.getElementById('form-view').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  });
+
+  // ============================================================
+  // DASHBOARD RENDERING
+  // ============================================================
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  function renderDashboard() {
+    const p = state.profile;
+    document.getElementById('dash-sub').textContent =
+      `${p.trainingFrequency}x/wk · ${p.trainingStyle} · ${p.gymAccess} · target ${p.targetWeight}`;
+    document.getElementById('workouts-sub').textContent =
+      `${p.trainingStyle} · ${p.gymAccess} · click any field to edit`;
+
+    renderMacros();
+    renderMeals();
+    renderRecipes();
+    renderWorkouts();
+  }
+
+  // -------- Macros --------
+  function renderMacros() {
+    const t = state.targets;
+    const a = state.weeklyAverage;
+    const c = document.getElementById('macros-content');
+
+    // Top grid: target calories + macro targets
+    const cells = [
+      { lbl: 'Target Calories', val: t.calories, unit: 'kcal', avg: a.calories },
+      { lbl: 'Protein', val: t.protein, unit: 'g', avg: a.protein },
+      { lbl: 'Carbs', val: t.carbs, unit: 'g', avg: a.carbs },
+      { lbl: 'Fat', val: t.fat, unit: 'g', avg: a.fat },
+    ];
+
+    let html = '<div class="macros-grid">';
+    cells.forEach(x => {
+      const delta = x.avg - x.val;
+      const pct = x.val > 0 ? Math.abs(delta / x.val) : 0;
+      let cls = 'ok';
+      if (pct > 0.08) cls = delta > 0 ? 'over' : 'under';
+      const sign = delta > 0 ? '+' : '';
+      html += `
+        <div class="macro-cell">
+          <div class="macro-lbl">${x.lbl}</div>
+          <div class="macro-val">${x.val}<span class="unit">${x.unit}</span></div>
+          <div class="macro-target ${cls}">avg ${x.avg}${x.unit} (${sign}${delta})</div>
+        </div>`;
+    });
+    html += '</div>';
+
+    // Per-day calorie bars
+    const maxCal = Math.max(...state.mealPlan.map(d => d.totals.calories), t.calories) * 1.05;
+    html += '<div class="macro-bars">';
+    state.mealPlan.forEach(d => {
+      const pct = Math.min(100, (d.totals.calories / maxCal) * 100);
+      html += `
+        <div class="bar-row">
+          <div class="bar-lbl">${d.day.slice(0,3)}</div>
+          <div class="bar-track">
+            <div class="bar-fill ${d.isTrainingDay ? 'training' : 'rest'}" style="width:${pct}%"></div>
+            <span class="bar-day">${d.isTrainingDay ? 'TRAIN' : 'REST'}</span>
+            <span class="bar-val">${d.totals.calories} kcal · ${d.totals.protein}p/${d.totals.carbs}c/${d.totals.fat}f</span>
+          </div>
+        </div>`;
+    });
+    html += '</div>';
+
+    // Controls: adjust target calories
+    html += `
+      <div class="macros-controls">
+        <div class="field">
+          <label>Override Target Calories</label>
+          <input type="number" id="cal-override" value="${t.calories}" step="50" />
+        </div>
+        <div class="field">
+          <label>Macro Split</label>
+          <select id="macro-preset">
+            <option value="balanced">Balanced (25% fat)</option>
+            <option value="high-protein">High Protein (1.2g/lb)</option>
+            <option value="keto">Keto-ish (60% fat)</option>
+          </select>
+        </div>
+        <button class="btn-sec" id="apply-macros">Recalculate</button>
+      </div>`;
+
+    c.innerHTML = html;
+
+    document.getElementById('apply-macros').addEventListener('click', () => {
+      const cal = parseInt(document.getElementById('cal-override').value, 10);
+      const preset = document.getElementById('macro-preset').value;
+      const targetLbs = parseFloat((state.profile.targetWeight || '170').replace(/[^\d.]/g, '')) || 170;
+      let p, f;
+      if (preset === 'high-protein') { p = Math.round(targetLbs * 1.2); f = Math.round(cal * 0.25 / 9); }
+      else if (preset === 'keto') { p = Math.round(targetLbs); f = Math.round(cal * 0.60 / 9); }
+      else { p = Math.round(targetLbs); f = Math.round(cal * 0.25 / 9); }
+      const cb = Math.max(60, Math.round((cal - p*4 - f*9) / 4));
+      state.targets = { ...state.targets, calories: cal, protein: p, carbs: cb, fat: f };
+      renderMacros();
+      toast('Macros updated');
+    });
+  }
+
+  // -------- Meals --------
+  function renderMeals() {
+    const c = document.getElementById('meals-content');
+    let html = '';
+    state.mealPlan.forEach((day, dayIdx) => {
+      html += `
+        <div class="meal-day ${day.isTrainingDay ? 'training-day' : ''}">
+          <div class="meal-day-head">
+            <div class="meal-day-name">
+              ${day.day}
+              <span class="${day.isTrainingDay ? 'train-badge' : 'rest-badge'}">${day.isTrainingDay ? '· TRAIN' : '· REST'}</span>
+            </div>
+            <div class="meal-day-totals">
+              <strong>${day.totals.calories}</strong> kcal ·
+              ${day.totals.protein}p / ${day.totals.carbs}c / ${day.totals.fat}f
+            </div>
+          </div>`;
+
+      day.meals.forEach((slotObj, slotIdx) => {
+        const m = slotObj.meal;
+        if (!m) return;
+        html += `
+          <div class="meal-slot">
+            <div class="meal-slot-label">${slotObj.slot}</div>
+            <div>
+              <div class="meal-name">${m.name}</div>
+              <div class="meal-macros">${m.calories}kcal · P${m.protein} / C${m.carbs} / F${m.fat}</div>
+            </div>
+            <div class="meal-actions">
+              <button class="mini-btn" data-act="swap" data-day="${dayIdx}" data-slot="${slotIdx}">Swap</button>
+              <button class="mini-btn" data-act="ingred" data-day="${dayIdx}" data-slot="${slotIdx}">Ingred.</button>
+            </div>
+            <div class="meal-swap-row" id="swap-${dayIdx}-${slotIdx}"></div>
+          </div>`;
+      });
+      html += `</div>`;
+    });
+    c.innerHTML = html;
+
+    // Wire up swap/ingredient buttons
+    c.querySelectorAll('.mini-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.act;
+        const d = +btn.dataset.day, s = +btn.dataset.slot;
+        if (act === 'swap') showSwap(d, s, btn);
+        if (act === 'ingred') showIngredients(d, s, btn);
+      });
+    });
+  }
+
+  function showSwap(dayIdx, slotIdx, btn) {
+    const row = document.getElementById(`swap-${dayIdx}-${slotIdx}`);
+    if (row.classList.contains('on')) { row.classList.remove('on'); btn.classList.remove('active'); return; }
+    btn.classList.add('active');
+    const currSlot = state.mealPlan[dayIdx].meals[slotIdx];
+    const sameCat = state.mealLibrary.filter(m => m.category === (currSlot.meal.category));
+    row.innerHTML = `
+      <select id="swap-sel-${dayIdx}-${slotIdx}">
+        ${sameCat.map(m => `<option value="${m.name}" ${m.name === currSlot.meal.name ? 'selected' : ''}>${m.name} — ${m.calories}kcal</option>`).join('')}
+      </select>
+      <button class="mini-btn" id="swap-go-${dayIdx}-${slotIdx}">Apply</button>
+      <button class="mini-btn" id="swap-cancel-${dayIdx}-${slotIdx}">×</button>`;
+    row.classList.add('on');
+    document.getElementById(`swap-go-${dayIdx}-${slotIdx}`).addEventListener('click', () => {
+      const newName = document.getElementById(`swap-sel-${dayIdx}-${slotIdx}`).value;
+      const newMeal = state.mealLibrary.find(m => m.name === newName);
+      state.mealPlan[dayIdx].meals[slotIdx].meal = newMeal;
+      recalcDayTotals(dayIdx);
+      recalcWeeklyAverage();
+      renderMeals();
+      renderMacros();
+      renderRecipes();
+      toast(`Swapped for ${newName}`);
+    });
+    document.getElementById(`swap-cancel-${dayIdx}-${slotIdx}`).addEventListener('click', () => {
+      row.classList.remove('on');
+      btn.classList.remove('active');
+    });
+  }
+
+  function showIngredients(dayIdx, slotIdx, btn) {
+    const row = document.getElementById(`swap-${dayIdx}-${slotIdx}`);
+    if (row.classList.contains('on')) { row.classList.remove('on'); btn.classList.remove('active'); return; }
+    btn.classList.add('active');
+    const m = state.mealPlan[dayIdx].meals[slotIdx].meal;
+    const notes = (m._notes !== undefined) ? m._notes : m.description;
+    row.innerHTML = `
+      <textarea id="ingred-${dayIdx}-${slotIdx}" style="grid-column: 1/-1; min-height: 80px;">${notes}</textarea>
+      <button class="mini-btn" id="ingred-save-${dayIdx}-${slotIdx}" style="grid-column: 1; justify-self: start">Save notes</button>`;
+    row.classList.add('on');
+    row.style.gridTemplateColumns = '1fr';
+    document.getElementById(`ingred-save-${dayIdx}-${slotIdx}`).addEventListener('click', () => {
+      m._notes = document.getElementById(`ingred-${dayIdx}-${slotIdx}`).value;
+      toast('Notes saved');
+      row.classList.remove('on');
+      btn.classList.remove('active');
+    });
+  }
+
+  function recalcDayTotals(dayIdx) {
+    const d = state.mealPlan[dayIdx];
+    d.totals = { calories: 0, protein: 0, carbs: 0, fat: 0 };
+    d.meals.forEach(s => {
+      if (!s.meal) return;
+      d.totals.calories += s.meal.calories;
+      d.totals.protein += s.meal.protein;
+      d.totals.carbs += s.meal.carbs;
+      d.totals.fat += s.meal.fat;
+    });
+  }
+  function recalcWeeklyAverage() {
+    const a = { calories: 0, protein: 0, carbs: 0, fat: 0 };
+    state.mealPlan.forEach(d => {
+      Object.keys(a).forEach(k => a[k] += d.totals[k]);
+    });
+    Object.keys(a).forEach(k => a[k] = Math.round(a[k] / 7));
+    state.weeklyAverage = a;
+  }
+
+  // -------- Recipes --------
+  function renderRecipes() {
+    const c = document.getElementById('recipes-content');
+    const unique = {};
+    state.mealPlan.forEach(d => d.meals.forEach(s => {
+      if (s.meal && !unique[s.meal.name]) unique[s.meal.name] = s.meal;
+    }));
+    const meals = Object.values(unique);
+
+    let html = '';
+    meals.forEach((m, i) => {
+      const cached = state.recipeCache[m.name];
+      html += `
+        <div class="recipe-card">
+          <div class="recipe-head" data-recipe="${i}">
+            <div>
+              <div class="recipe-title">${m.name}</div>
+              <div class="recipe-meta">${m.calories}kcal · ${m.category}</div>
+            </div>
+            <button class="mini-btn" id="recipe-btn-${i}">${cached ? 'View' : 'Generate'}</button>
+          </div>
+          <div class="recipe-body ${cached ? 'on' : ''}" id="recipe-body-${i}">${cached || ''}</div>
+        </div>`;
+    });
+    c.innerHTML = html;
+
+    c.querySelectorAll('.recipe-head').forEach(head => {
+      const i = head.dataset.recipe;
+      const btn = document.getElementById(`recipe-btn-${i}`);
+      const body = document.getElementById(`recipe-body-${i}`);
+      const meal = meals[+i];
+      const handler = async (e) => {
+        e.stopPropagation();
+        const cached = state.recipeCache[meal.name];
+        if (cached) {
+          body.classList.toggle('on');
+          btn.textContent = body.classList.contains('on') ? 'Hide' : 'View';
+          return;
+        }
+        btn.textContent = 'Loading…';
+        btn.disabled = true;
+        try {
+          const r = await fetch(`${API_BASE}/recipe`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mealName: meal.name, description: meal.description }),
+          });
+          const data = await r.json();
+          if (!r.ok) throw new Error(data.detail || 'Recipe error');
+          const txt = data.recipe
+            .replace(/(INGREDIENTS:|INSTRUCTIONS:|PREP TIME:|COOK TIME:)/g, '<span class="head">$1</span>');
+          state.recipeCache[meal.name] = txt;
+          body.innerHTML = txt;
+          body.classList.add('on');
+          btn.textContent = 'Hide';
+        } catch (err) {
+          body.innerHTML = `<span style="color:var(--danger)">⚠ ${err.message}</span>`;
+          body.classList.add('on');
+          btn.textContent = 'Retry';
+        } finally {
+          btn.disabled = false;
+        }
+      };
+      btn.addEventListener('click', handler);
+      head.addEventListener('click', handler);
+    });
+  }
+
+  // -------- Workouts --------
+  function renderWorkouts() {
+    const c = document.getElementById('workouts-content');
+    const training = state.profile.trainingDays;
+    const all = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    const trainingSet = new Set(training);
+
+    let html = '';
+    all.forEach(day => {
+      if (!trainingSet.has(day)) {
+        html += `
+          <div class="wo-day">
+            <div class="wo-day-head">
+              <div class="wo-day-name">${day}</div>
+              <span class="wo-style-pill">Rest</span>
+            </div>
+            <div class="ex-rest-day">Rest day · Active recovery: 20-30 min walk, mobility work</div>
+          </div>`;
+        return;
+      }
+      const wo = state.workouts[day];
+      if (!wo) return;
+      html += `
+        <div class="wo-day">
+          <div class="wo-day-head">
+            <div class="wo-day-name">
+              ${day}
+              <span class="wo-focus">${wo.focus}</span>
+            </div>
+            <span class="wo-style-pill">${wo.style}</span>
+          </div>`;
+      wo.exercises.forEach((ex, i) => {
+        html += `
+          <div class="exercise-row" data-day="${day}" data-i="${i}">
+            <div>
+              <input class="ex-input wide" data-f="name" value="${ex.name}"/>
+              <span class="ex-target">${ex.target}</span>
+            </div>
+            <input class="ex-input" data-f="sets" value="${ex.sets}"/>
+            <input class="ex-input" data-f="reps" value="${ex.reps}"/>
+            <input class="ex-input" data-f="intensity" value="${ex.intensity}"/>
+            <button class="mini-btn" data-swap="${day}:${i}">Swap</button>
+          </div>`;
+      });
+      html += `
+        <div class="wo-controls">
+          <div class="field">
+            <label>Add extra exercise</label>
+            <select id="add-ex-${day}">
+              <option value="">Choose from library…</option>
+              ${state.exerciseLibrary.map(e => `<option value="${e.name}">${e.name} — ${e.role} (${e.target})</option>`).join('')}
+            </select>
+          </div>
+          <button class="btn-sec" data-add-day="${day}">+ Add</button>
+        </div>
+      </div>`;
+    });
+    c.innerHTML = html;
+
+    // Wire up inline edits (autosave to state on input)
+    c.querySelectorAll('.exercise-row .ex-input').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const row = inp.closest('.exercise-row');
+        const d = row.dataset.day, i = +row.dataset.i;
+        const f = inp.dataset.f;
+        state.workouts[d].exercises[i][f] = inp.value;
+      });
+    });
+
+    // Swap exercise
+    c.querySelectorAll('button[data-swap]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [day, i] = btn.dataset.swap.split(':');
+        swapExercise(day, +i, btn);
+      });
+    });
+
+    // Add exercise
+    c.querySelectorAll('button[data-add-day]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const day = btn.dataset.addDay;
+        const sel = document.getElementById(`add-ex-${day}`);
+        if (!sel.value) return;
+        const lib = state.exerciseLibrary.find(e => e.name === sel.value);
+        state.workouts[day].exercises.push({
+          id: `${day}-${Date.now()}`,
+          name: lib.name,
+          target: lib.target,
+          sets: lib.defaultSets,
+          reps: lib.defaultReps,
+          intensity: (state.profile.trainingStyle === 'RIR') ? '2 RIR' :
+                     (state.profile.trainingStyle === 'Competition Peaking') ? '75% 1RM' : 'RPE 7-8',
+        });
+        renderWorkouts();
+        toast(`${lib.name} added`);
+      });
+    });
+  }
+
+  function swapExercise(day, i, btn) {
+    const row = btn.closest('.exercise-row');
+    if (row.querySelector('select.ex-swap')) {
+      row.querySelector('select.ex-swap').remove();
+      row.querySelector('.ex-swap-go').remove();
+      return;
+    }
+    const lib = state.exerciseLibrary;
+    const sel = document.createElement('select');
+    sel.className = 'ex-swap ex-input';
+    sel.style.gridColumn = '1 / -1';
+    sel.innerHTML = lib.map(e => `<option value="${e.name}">${e.name} — ${e.role}</option>`).join('');
+    row.appendChild(sel);
+    const go = document.createElement('button');
+    go.className = 'mini-btn ex-swap-go';
+    go.textContent = 'Apply';
+    go.style.gridColumn = '1 / -1';
+    go.style.justifySelf = 'end';
+    row.appendChild(go);
+    go.addEventListener('click', () => {
+      const lib2 = state.exerciseLibrary.find(e => e.name === sel.value);
+      const ex = state.workouts[day].exercises[i];
+      ex.name = lib2.name;
+      ex.target = lib2.target;
+      renderWorkouts();
+      toast(`Swapped for ${lib2.name}`);
+    });
+  }
+
+  // Startup: check backend health
+  fetch(`${API_BASE}/`).then(r => r.ok ? document.getElementById('status-text').textContent = 'Backend Online' : null).catch(() => {
+    document.getElementById('status-text').textContent = 'Backend Offline';
   });
 </script>
 </body>
