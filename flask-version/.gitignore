@@ -1,0 +1,25 @@
+# Secrets — NEVER commit your API key!
+.env
+**/.env
+
+# Virtual environments — this is what got accidentally committed before
+.venv/
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

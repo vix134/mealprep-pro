@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MealPrep Pro — AI Nutrition Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --panel: #111111;
+    --panel-2: #161616;
+    --line: #1f1f1f;
+    --line-2: #2a2a2a;
+    --ink: #f2f2ee;
+    --ink-dim: #8a8a85;
+    --ink-dimmer: #555550;
+    --accent: #d4ff3a;
+    --accent-dim: #9bbd28;
+    --danger: #ff5a4d;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at 15% -10%, rgba(212,255,58,0.08), transparent 50%),
+      radial-gradient(ellipse at 95% 100%, rgba(212,255,58,0.04), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .grain {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px 96px;
+  }
+
+  /* ---- Header ---- */
+  header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+    margin-bottom: 48px;
+  }
+  .brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .brand .dot { color: var(--accent); }
+  .tag {
+    font-size: 11px;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+  .status {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  .status .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    margin-bottom: 56px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 9vw, 128px);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .hero p {
+    max-width: 620px;
+    color: var(--ink-dim);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ---- Form Layout ---- */
+  form { display: grid; gap: 32px; }
+
+  .section {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 32px;
+    position: relative;
+  }
+  .section::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 16px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--line-2);
+    line-height: 1;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .section-sub {
+    font-size: 11px;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 24px;
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-dim);
+  }
+  .field label .req { color: var(--accent); }
+
+  input, select, textarea {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    background: var(--panel-2);
+    color: var(--ink);
+    border: 1px solid var(--line-2);
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    background: #181a10;
+  }
+  input::placeholder, textarea::placeholder { color: var(--ink-dimmer); }
+  textarea { resize: vertical; min-height: 64px; }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d4ff3a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  /* ---- Day picker ---- */
+  .days { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .day-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    border: 1px solid var(--line-2);
+    background: var(--panel-2);
+    color: var(--ink-dim);
+    cursor: pointer;
+    transition: all 0.12s;
+    user-select: none;
+  }
+  .day-chip:hover { border-color: var(--ink-dim); color: var(--ink); }
+  .day-chip.on {
+    background: var(--accent);
+    color: #0a0a0a;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ---- Submit ---- */
+  .submit-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+    padding-top: 16px;
+    flex-wrap: wrap;
+  }
+  .submit-row .hint {
+    font-size: 11px;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  button.generate {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    background: var(--accent);
+    color: #0a0a0a;
+    border: none;
+    padding: 18px 40px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.1s, box-shadow 0.2s;
+  }
+  button.generate:hover {
+    box-shadow: 0 0 0 4px rgba(212,255,58,0.2), 0 12px 40px rgba(212,255,58,0.25);
+  }
+  button.generate:active { transform: translateY(1px); }
+  button.generate:disabled {
+    background: var(--line-2);
+    color: var(--ink-dim);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  button.generate .arrow { margin-left: 12px; display: inline-block; transition: transform 0.2s; }
+  button.generate:hover:not(:disabled) .arrow { transform: translateX(4px); }
+
+  /* ---- Output ---- */
+  .output {
+    margin-top: 48px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 32px;
+    display: none;
+  }
+  .output.on { display: block; animation: fadeUp 0.5s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .output-header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  .output-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.04em;
+  }
+  .output-header .meta {
+    font-size: 11px;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+  .plan-text {
+    white-space: pre-wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--ink);
+  }
+  .plan-text .day-marker { color: var(--accent); font-weight: 700; }
+
+  /* ---- Error ---- */
+  .error {
+    margin-top: 24px;
+    border: 1px solid var(--danger);
+    background: rgba(255,90,77,0.08);
+    padding: 16px 20px;
+    color: var(--danger);
+    font-size: 13px;
+    display: none;
+  }
+  .error.on { display: block; }
+
+  /* ---- Loading ---- */
+  .loading {
+    display: none;
+    align-items: center; gap: 16px;
+    margin-top: 32px;
+    padding: 24px;
+    border: 1px dashed var(--line-2);
+    color: var(--ink-dim);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+  .loading.on { display: flex; }
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid var(--line-2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---- Footer ---- */
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    font-size: 10px;
+    color: var(--ink-dimmer);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 24px 16px 64px; }
+    .section { padding: 20px; }
+    .section::before { font-size: 32px; }
+    header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="brand">MEALPREP<span class="dot">.</span>PRO</div>
+      <div class="tag">AI Nutrition Architect · v1.0</div>
+    </div>
+    <div class="status"><span class="pulse"></span> Gemini Online</div>
+  </header>
+
+  <section class="hero">
+    <h1>Built for <em>how you train.</em></h1>
+    <p>Answer the questions below. A nutrition plan calibrated to your body, your sport, and your kitchen arrives in under 10 seconds — no guesswork, no generic meal lists.</p>
+  </section>
+
+  <form id="profile-form">
+
+    <!-- Section 1: Body -->
+    <div class="section" data-num="01">
+      <div class="section-title">The Body</div>
+      <div class="section-sub">Stats · Current & Target</div>
+      <div class="grid">
+        <div class="field">
+          <label>Age <span class="req">*</span></label>
+          <input type="number" name="age" min="15" max="120" placeholder="28" required />
+        </div>
+        <div class="field">
+          <label>Gender <span class="req">*</span></label>
+          <select name="gender" required>
+            <option value="">Select…</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Non-binary</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Height</label>
+          <input type="text" name="height" placeholder="5'10&quot; or 178cm" required />
+        </div>
+        <div class="field">
+          <label>Current Weight</label>
+          <input type="text" name="weight" placeholder="180 lbs or 82kg" required />
+        </div>
+        <div class="field">
+          <label>Target Weight</label>
+          <input type="text" name="targetWeight" placeholder="170 lbs or 77kg" required />
+        </div>
+        <div class="field">
+          <label>Target Body Fat %</label>
+          <input type="text" name="targetFat" placeholder="12" required />
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Goals -->
+    <div class="section" data-num="02">
+      <div class="section-title">The Goal</div>
+      <div class="section-sub">Pace & Daily Output</div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label>Goal Speed <span class="req">*</span></label>
+          <select name="speed" required>
+            <option value="">Select…</option>
+            <option>Slow & Sustainable</option>
+            <option>Moderate</option>
+            <option>Aggressive</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Activity Level <span class="req">*</span></label>
+          <select name="activityLevel" required>
+            <option value="">Select…</option>
+            <option>Sedentary (desk job)</option>
+            <option>Lightly Active</option>
+            <option>Moderately Active</option>
+            <option>Very Active</option>
+            <option>Athlete</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Training -->
+    <div class="section" data-num="03">
+      <div class="section-title">The Training</div>
+      <div class="section-sub">Resistance Schedule & Sport</div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label>Gym Access <span class="req">*</span></label>
+          <select name="gymAccess" required>
+            <option value="">Select…</option>
+            <option>Full Commercial Gym</option>
+            <option>Home Gym</option>
+            <option>Minimal Equipment</option>
+            <option>Bodyweight Only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Gym Name (optional)</label>
+          <input type="text" name="gymName" placeholder="e.g. LA Fitness" />
+        </div>
+        <div class="field">
+          <label>Training Frequency (days/week) <span class="req">*</span></label>
+          <input type="number" name="trainingFrequency" min="0" max="7" placeholder="4" required />
+        </div>
+        <div class="field">
+          <label>Other Sports / Activities</label>
+          <input type="text" name="sports" placeholder="soccer, climbing, running…" />
+        </div>
+      </div>
+
+      <div class="field" style="margin-top: 20px;">
+        <label>Training Days <span class="req">*</span></label>
+        <div class="days" id="days-picker">
+          <div class="day-chip" data-day="Monday">Mon</div>
+          <div class="day-chip" data-day="Tuesday">Tue</div>
+          <div class="day-chip" data-day="Wednesday">Wed</div>
+          <div class="day-chip" data-day="Thursday">Thu</div>
+          <div class="day-chip" data-day="Friday">Fri</div>
+          <div class="day-chip" data-day="Saturday">Sat</div>
+          <div class="day-chip" data-day="Sunday">Sun</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Kitchen -->
+    <div class="section" data-num="04">
+      <div class="section-title">The Kitchen</div>
+      <div class="section-sub">Preferences & Constraints</div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label>Daily Cooking Time <span class="req">*</span></label>
+          <select name="cookTime" required>
+            <option value="">Select…</option>
+            <option>Under 15 min</option>
+            <option>15-30 min</option>
+            <option>30-60 min</option>
+            <option>60+ min</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Allergies</label>
+          <input type="text" name="allergies" placeholder="peanuts, shellfish…" />
+        </div>
+      </div>
+      <div class="field" style="margin-top: 16px;">
+        <label>Foods You Dislike or Avoid</label>
+        <textarea name="disliked" placeholder="mushrooms, cilantro, tofu…"></textarea>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-row">
+      <div class="hint">→ Generates a 7-day plan using the onboard nutrition database</div>
+      <button type="submit" class="generate" id="submit-btn">
+        Generate Plan <span class="arrow">→</span>
+      </button>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div>Gemini is architecting your plan · usually 5-10s</div>
+    </div>
+
+    <div class="error" id="error"></div>
+  </form>
+
+  <!-- Output -->
+  <div class="output" id="output">
+    <div class="output-header">
+      <h2>Your Plan</h2>
+      <div class="meta" id="output-meta">Generated by Gemini 1.5 Flash</div>
+    </div>
+    <div class="plan-text" id="plan-text"></div>
+  </div>
+
+  <footer>
+    <div>MealPrep.Pro · Local Dev Build</div>
+    <div>Backend: localhost:8000 · Frontend: localhost:5500</div>
+  </footer>
+
+</div>
+
+<script>
+  const API_BASE = 'http://127.0.0.1:8000';
+
+  // --- Day picker ---
+  const daysPicker = document.getElementById('days-picker');
+  const selectedDays = new Set();
+  daysPicker.addEventListener('click', (e) => {
+    const chip = e.target.closest('.day-chip');
+    if (!chip) return;
+    const day = chip.dataset.day;
+    if (selectedDays.has(day)) { selectedDays.delete(day); chip.classList.remove('on'); }
+    else { selectedDays.add(day); chip.classList.add('on'); }
+  });
+
+  // --- Form submit ---
+  const form = document.getElementById('profile-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const loadingEl = document.getElementById('loading');
+  const errorEl = document.getElementById('error');
+  const outputEl = document.getElementById('output');
+  const planTextEl = document.getElementById('plan-text');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.classList.remove('on');
+    outputEl.classList.remove('on');
+
+    const fd = new FormData(form);
+    const profile = {
+      age: parseInt(fd.get('age'), 10),
+      gender: fd.get('gender'),
+      height: fd.get('height'),
+      weight: fd.get('weight'),
+      targetWeight: fd.get('targetWeight'),
+      targetFat: fd.get('targetFat'),
+      speed: fd.get('speed'),
+      activityLevel: fd.get('activityLevel'),
+      gymAccess: fd.get('gymAccess'),
+      gymName: fd.get('gymName') || null,
+      trainingFrequency: parseInt(fd.get('trainingFrequency'), 10),
+      trainingDays: Array.from(selectedDays),
+      sports: fd.get('sports') || null,
+      allergies: fd.get('allergies') || null,
+      disliked: fd.get('disliked') || null,
+      cookTime: fd.get('cookTime'),
+    };
+
+    if (profile.trainingDays.length === 0) {
+      errorEl.textContent = '⚠ Select at least one training day.';
+      errorEl.classList.add('on');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    loadingEl.classList.add('on');
+
+    try {
+      const res = await fetch(`${API_BASE}/generate-plan`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(profile),
+      });
+
+      if (!res.ok) {
+        let msg = `Server error (${res.status})`;
+        try {
+          const err = await res.json();
+          msg = err.detail || JSON.stringify(err);
+        } catch {}
+        throw new Error(msg);
+      }
+
+      const data = await res.json();
+
+      // Light highlight for "DAY N" markers
+      const highlighted = (data.meal_plan || '')
+        .replace(/(DAY\s+\d+[^\n]*)/g, '<span class="day-marker">$1</span>');
+      planTextEl.innerHTML = highlighted;
+      outputEl.classList.add('on');
+      outputEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      errorEl.textContent = '⚠ ' + err.message;
+      errorEl.classList.add('on');
+    } finally {
+      submitBtn.disabled = false;
+      loadingEl.classList.remove('on');
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+{
+  "meals": [
+    {
+      "name": "Greek Yogurt Power Bowl",
+      "category": "breakfast",
+      "calories": 380,
+      "protein": 32,
+      "carbs": 42,
+      "fat": 10,
+      "description": "Greek yogurt with berries, honey, almonds, and granola. Quick 5-min prep."
+    },
+    {
+      "name": "Protein Oatmeal",
+      "category": "breakfast",
+      "calories": 450,
+      "protein": 35,
+      "carbs": 55,
+      "fat": 11,
+      "description": "Rolled oats cooked with milk, whey protein, banana, and peanut butter."
+    },
+    {
+      "name": "Veggie Scramble & Toast",
+      "category": "breakfast",
+      "calories": 420,
+      "protein": 28,
+      "carbs": 35,
+      "fat": 18,
+      "description": "3 eggs scrambled with spinach, peppers, feta, and whole-grain toast."
+    },
+    {
+      "name": "Avocado Egg Toast",
+      "category": "breakfast",
+      "calories": 390,
+      "protein": 20,
+      "carbs": 32,
+      "fat": 22,
+      "description": "Sourdough toast topped with smashed avocado and two poached eggs."
+    },
+    {
+      "name": "Blueberry Protein Pancakes",
+      "category": "breakfast",
+      "calories": 470,
+      "protein": 38,
+      "carbs": 52,
+      "fat": 12,
+      "description": "Oat-flour pancakes with whey, blueberries, and maple syrup."
+    },
+    {
+      "name": "Smoothie Bowl",
+      "category": "breakfast",
+      "calories": 410,
+      "protein": 26,
+      "carbs": 58,
+      "fat": 9,
+      "description": "Frozen banana and berry smoothie topped with granola, chia seeds, and almonds."
+    },
+    {
+      "name": "Grilled Chicken Quinoa Bowl",
+      "category": "lunch",
+      "calories": 550,
+      "protein": 45,
+      "carbs": 55,
+      "fat": 14,
+      "description": "Grilled chicken breast, quinoa, roasted vegetables, and tahini dressing."
+    },
+    {
+      "name": "Turkey Avocado Wrap",
+      "category": "lunch",
+      "calories": 480,
+      "protein": 38,
+      "carbs": 40,
+      "fat": 18,
+      "description": "Whole-wheat wrap with lean turkey, avocado, mixed greens, and hummus."
+    },
+    {
+      "name": "Salmon Rice Bowl",
+      "category": "lunch",
+      "calories": 580,
+      "protein": 40,
+      "carbs": 60,
+      "fat": 18,
+      "description": "Baked salmon over brown rice with edamame, cucumber, and soy-ginger sauce."
+    },
+    {
+      "name": "Chickpea Mediterranean Salad",
+      "category": "lunch",
+      "calories": 440,
+      "protein": 22,
+      "carbs": 52,
+      "fat": 16,
+      "description": "Chickpeas, cucumber, tomato, feta, olives, and lemon-olive oil dressing."
+    },
+    {
+      "name": "Steak Fajita Bowl",
+      "category": "lunch",
+      "calories": 600,
+      "protein": 45,
+      "carbs": 55,
+      "fat": 22,
+      "description": "Sliced flank steak with peppers, onions, black beans, rice, and salsa."
+    },
+    {
+      "name": "Tuna Poke Bowl",
+      "category": "lunch",
+      "calories": 520,
+      "protein": 42,
+      "carbs": 58,
+      "fat": 12,
+      "description": "Ahi tuna over sushi rice with avocado, edamame, seaweed, and sesame."
+    },
+    {
+      "name": "Chicken Caesar Power Salad",
+      "category": "lunch",
+      "calories": 490,
+      "protein": 48,
+      "carbs": 22,
+      "fat": 24,
+      "description": "Grilled chicken, romaine, parmesan, whole-grain croutons, light caesar."
+    },
+    {
+      "name": "Baked Cod with Sweet Potato",
+      "category": "dinner",
+      "calories": 560,
+      "protein": 44,
+      "carbs": 55,
+      "fat": 15,
+      "description": "Herb-baked cod, roasted sweet potato, and garlic green beans."
+    },
+    {
+      "name": "Lean Beef Stir-Fry",
+      "category": "dinner",
+      "calories": 620,
+      "protein": 48,
+      "carbs": 60,
+      "fat": 20,
+      "description": "Sirloin strips stir-fried with broccoli, peppers, and jasmine rice."
+    },
+    {
+      "name": "Grilled Chicken & Roasted Veggies",
+      "category": "dinner",
+      "calories": 520,
+      "protein": 50,
+      "carbs": 38,
+      "fat": 18,
+      "description": "Lemon-herb chicken breast with roasted zucchini, carrots, and potatoes."
+    },
+    {
+      "name": "Turkey Meatballs & Pasta",
+      "category": "dinner",
+      "calories": 640,
+      "protein": 42,
+      "carbs": 68,
+      "fat": 20,
+      "description": "Lean turkey meatballs with whole-wheat pasta and marinara sauce."
+    },
+    {
+      "name": "Shrimp & Veggie Skewers",
+      "category": "dinner",
+      "calories": 480,
+      "protein": 38,
+      "carbs": 42,
+      "fat": 14,
+      "description": "Grilled shrimp skewers with bell peppers, served over cauliflower rice."
+    },
+    {
+      "name": "Teriyaki Salmon",
+      "category": "dinner",
+      "calories": 580,
+      "protein": 42,
+      "carbs": 48,
+      "fat": 22,
+      "description": "Glazed salmon over brown rice with steamed broccoli and sesame seeds."
+    },
+    {
+      "name": "Tofu Peanut Noodles",
+      "category": "dinner",
+      "calories": 540,
+      "protein": 28,
+      "carbs": 62,
+      "fat": 20,
+      "description": "Pan-seared tofu with soba noodles, veggies, and creamy peanut sauce."
+    },
+    {
+      "name": "Chicken Burrito Bowl",
+      "category": "dinner",
+      "calories": 610,
+      "protein": 46,
+      "carbs": 62,
+      "fat": 18,
+      "description": "Grilled chicken, cilantro-lime rice, black beans, salsa, and guacamole."
+    },
+    {
+      "name": "Protein Shake",
+      "category": "snack",
+      "calories": 220,
+      "protein": 30,
+      "carbs": 18,
+      "fat": 3,
+      "description": "Whey protein blended with milk and a banana. Post-workout staple."
+    },
+    {
+      "name": "Apple & Almond Butter",
+      "category": "snack",
+      "calories": 250,
+      "protein": 7,
+      "carbs": 30,
+      "fat": 14,
+      "description": "Sliced apple with 2 tbsp almond butter. Great pre-workout fuel."
+    },
+    {
+      "name": "Cottage Cheese & Berries",
+      "category": "snack",
+      "calories": 200,
+      "protein": 24,
+      "carbs": 18,
+      "fat": 4,
+      "description": "Low-fat cottage cheese topped with mixed berries and a drizzle of honey."
+    },
+    {
+      "name": "Hard-Boiled Eggs & Carrots",
+      "category": "snack",
+      "calories": 180,
+      "protein": 14,
+      "carbs": 10,
+      "fat": 10,
+      "description": "Two hard-boiled eggs with baby carrots and hummus for dipping."
+    },
+    {
+      "name": "Trail Mix",
+      "category": "snack",
+      "calories": 260,
+      "protein": 8,
+      "carbs": 22,
+      "fat": 16,
+      "description": "Almonds, cashews, dark chocolate chips, and dried cranberries."
+    }
+  ]
+}
